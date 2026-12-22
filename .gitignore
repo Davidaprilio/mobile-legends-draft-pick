@@ -1,0 +1,5 @@
+# build codeblock
+bin/
+obj/
+*.layout
+*.depend
