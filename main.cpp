@@ -76,6 +76,12 @@ void defineRole(ListRole &listRole, string role, string lane) {
     insertLastRole(listRole, allocateRole(role, lane));
 }
 
+void defineHero(ListRole &listRole, string role, int id, string name) {
+    bool ok;
+    string pesan;
+    addHero(listRole, role, id, name, ok, pesan);
+}
+
 void initData(ListRole &listRole) {
     defineRole(listRole, "Tank",     "Roam");
     defineRole(listRole, "Fighter",  "EXP");
@@ -83,6 +89,42 @@ void initData(ListRole &listRole) {
     defineRole(listRole, "Mage",     "Mid");
     defineRole(listRole, "Marksman", "Gold");
     defineRole(listRole, "Support",  "Roam");
+
+    defineHero(listRole, "Tank", 101, "Tigreal");
+    defineHero(listRole, "Tank", 102, "Franco");
+    defineHero(listRole, "Tank", 103, "Johnson");
+    defineHero(listRole, "Tank", 104, "Atlas");
+    defineHero(listRole, "Tank", 105, "Khufra");
+
+    defineHero(listRole, "Fighter", 201, "Chou");
+    defineHero(listRole, "Fighter", 202, "Yu Zhong");
+    defineHero(listRole, "Fighter", 203, "Paquito");
+    defineHero(listRole, "Fighter", 204, "Esmeralda");
+    defineHero(listRole, "Fighter", 205, "Freya");
+
+    defineHero(listRole, "Assassin", 301, "Ling");
+    defineHero(listRole, "Assassin", 302, "Fanny");
+    defineHero(listRole, "Assassin", 303, "Lancelot");
+    defineHero(listRole, "Assassin", 304, "Hayabusa");
+    defineHero(listRole, "Assassin", 305, "Gusion");
+
+    defineHero(listRole, "Mage", 401, "Kagura");
+    defineHero(listRole, "Mage", 402, "Valentina");
+    defineHero(listRole, "Mage", 403, "Pharsa");
+    defineHero(listRole, "Mage", 404, "Lunox");
+    defineHero(listRole, "Mage", 405, "Yve");
+
+    defineHero(listRole, "Marksman", 501, "Beatrix");
+    defineHero(listRole, "Marksman", 502, "Brody");
+    defineHero(listRole, "Marksman", 503, "Claude");
+    defineHero(listRole, "Marksman", 504, "Wanwan");
+    defineHero(listRole, "Marksman", 505, "Granger");
+
+    defineHero(listRole, "Support", 601, "Estes");
+    defineHero(listRole, "Support", 602, "Angela");
+    defineHero(listRole, "Support", 603, "Rafaela");
+    defineHero(listRole, "Support", 604, "Mathilda");
+    defineHero(listRole, "Support", 605, "Floryn");
 }
 
 
