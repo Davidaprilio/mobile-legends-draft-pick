@@ -1,5 +1,7 @@
 #include <iostream>
-#include "hero.h"
+#include "draft.h"
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -71,6 +73,60 @@ void menuHapusHero(ListRole &listRole) {
     cout << msg << endl;
 }
 
+void menuDraft(Draft &draft, ListRole &listRole) {
+    while (true) {
+        if (draftEnded(draft)) {
+            showFinalResult(draft, listRole);
+            return;
+        }
+
+        adrGiliran g = front(draft.urutan);
+        Tim *T = timFromCode(draft, g->info.tim);
+
+        cout << "\n==================================================" << endl;
+        cout << " DRAFT PICK - Giliran " << g->info.nomor << "/" << draft.totalGiliran
+             << " [" << g->info.fase << "]" << endl;
+        cout << " >> Tim " << T->code << " (" << T->name << ") : " << g->info.aksi << " HERO" << endl;
+        cout << "==================================================" << endl;
+        cout << " Tim A Ban : "; showChoice(draft.timA.ban);  cout << endl;
+        cout << " Tim A Pick: "; showChoice(draft.timA.pick); cout << endl;
+        cout << " Tim B Ban : "; showChoice(draft.timB.ban);  cout << endl;
+        cout << " Tim B Pick: "; showChoice(draft.timB.pick); cout << endl;
+        cout << "--------------------------------------------------" << endl;
+        cout << "1. " << (g->info.aksi == "BAN" ? "Ban" : "Pick") << " Hero (masukkan ID)" << endl;
+        cout << "2. Lihat Hero Tersedia" << endl;
+        cout << "3. Cari Hero" << endl;
+        cout << "4. Lihat Urutan Giliran" << endl;
+        cout << "5. Cek Komposisi Tim " << T->code << endl;
+        cout << "6. Waktu Habis (timeout)" << endl;
+        cout << "0. Jeda & Kembali ke Menu Utama" << endl;
+
+        int pilih = bacaAngka("Pilihan: ");
+        string pesan;
+        if (pilih == 1) {
+            int id = bacaAngka("ID Hero: ");
+            prosesGiliran(draft, listRole, id, pesan);
+            cout << pesan << endl;
+        } else if (pilih == 2) {
+            cout << "\nHero tersedia (ID-Nama):" << endl;
+            showAvailableHero(listRole);
+        } else if (pilih == 3) {
+            menuSearchHero(listRole);
+        } else if (pilih == 4) {
+            cout << "\nUrutan giliran tersisa (" << sizeQueue(draft.urutan) << "):" << endl;
+            printQueue(draft.urutan);
+        } else if (pilih == 5) {
+            checkComposisiTim(*T, listRole, true);
+        } else if (pilih == 6) {
+            timeoutGiliran(draft, listRole, pesan);
+            cout << pesan << endl;
+        } else if (pilih == 0) {
+            return;
+        } else {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    }
+}
 
 void defineRole(ListRole &listRole, string role, string lane) {
     insertLastRole(listRole, allocateRole(role, lane));
@@ -134,6 +190,9 @@ int main()
     createListRole(listRole);
     initData(listRole);
 
+    Draft draft;
+    initDraft(draft);
+
     int pilih;
 
     do {
@@ -145,10 +204,23 @@ int main()
         cout << "2. Cari Hero" << endl;
         cout << "3. Tambah Hero" << endl;
         cout << "4. Hapus Hero" << endl;
+
+        if (draftEnded(draft)) {
+            cout << "5. Draft Pick (sudah selesai)" << endl;
+        } else if (draft.started) {
+            cout << "5. Lanjutkan Draft Pick" << endl;
+        } else {
+            cout << "5. Mulai Draft Pick" << endl;
+        }
+
+        cout << "6. Lihat Status Draft" << endl;
+        cout << "7. Cek Komposisi Tim" << endl;
+        cout << "8. Reset Draft" << endl;
+
         pilih = bacaAngka("Pilihan: ");
 
         switch (pilih) {
-         case 1:
+        case 1:
             showAllHero(listRole);
             cout << "\nTotal: " << countHeroStatus(listRole, STATUS_AVAILABLE) << " tersedia, "
                  << countHeroStatus(listRole, STATUS_BAN) << " di-ban, "
@@ -162,6 +234,20 @@ int main()
             break;
         case 4:
             menuHapusHero(listRole);
+            break;
+        case 5:
+            menuDraft(draft, listRole);
+            break;
+        case 6:
+            showStatusDraft(draft);
+            break;
+        case 7:
+            checkComposisiTim(draft.timA, listRole, !draftEnded(draft));
+            checkComposisiTim(draft.timB, listRole, !draftEnded(draft));
+            break;
+        case 8:
+            resetDraft(draft, listRole);
+            cout << "Draft telah direset. Semua hero kembali tersedia." << endl;
             break;
         case 0:
             cout << "Good By...." << endl;

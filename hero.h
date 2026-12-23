@@ -65,6 +65,7 @@ adrHero findHeroById(ListRole listRole, int heroId);
 adrHero findHeroByName(ListRole listRole, string heroName);
 
 void showAllHero(ListRole listRole);
+void showAvailableHero(ListRole listRole);
 void searchHero(ListRole listRole, string keyword);
 
 string statusToString(Hero hero);

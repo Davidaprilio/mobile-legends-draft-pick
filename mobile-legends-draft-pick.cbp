@@ -32,9 +32,15 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="draft.cpp" />
+		<Unit filename="draft.h" />
 		<Unit filename="giliran.cpp" />
 		<Unit filename="giliran.h" />
+		<Unit filename="hero.cpp" />
+		<Unit filename="hero.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="tim.cpp" />
+		<Unit filename="tim.h" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

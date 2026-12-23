@@ -208,6 +208,25 @@ void showAllHero(ListRole listRole) {
         pRole = pRole->next;
     }
 }
+void showAvailableHero(ListRole listRole) {
+    adrRole pRole = listRole.first;
+    while (pRole != nullptr) {
+        cout << "  " << pRole->info.name << ": ";
+        adrHero pHero = pRole->child.first;
+        bool ada = false;
+        while (pHero != nullptr) {
+            if (pHero->info.status == STATUS_AVAILABLE) {
+                if (ada) cout << ", ";
+                cout << pHero->info.id << "-" << pHero->info.name;
+                ada = true;
+            }
+            pHero = pHero->next;
+        }
+        if (!ada) cout << "(habis)";
+        cout << endl;
+        pRole = pRole->next;
+    }
+}
 
 void searchHero(ListRole listRole, string keyword) {
     int jumlah = 0;

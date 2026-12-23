@@ -27,3 +27,15 @@ struct QueueGiliran {
     adrGiliran head;
     adrGiliran tail;
 };
+
+void createQueue(QueueGiliran &queue);
+bool isEmptyQueue(QueueGiliran queue);
+adrGiliran allocateGiliran(int number, char tim, string action, string fase);
+void enqueue(QueueGiliran &queue, adrGiliran p);
+void dequeue(QueueGiliran &queue, adrGiliran &p);
+adrGiliran front(QueueGiliran queue);
+int sizeQueue(QueueGiliran queue);
+void clearQueue(QueueGiliran &queue);
+void printQueue(QueueGiliran queue);
+
+#endif
