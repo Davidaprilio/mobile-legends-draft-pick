@@ -35,7 +35,12 @@ void menuSearchHero(ListRole listRole) {
     searchHero(listRole, keyword);
 }
 
-void menuTambahHero(ListRole &listRole) {
+void menuTambahHero(ListRole &listRole, Draft &draft) {
+    // untuk mencegah muncul hero baru saat draft sudah dimulai
+    if (draft.started) {
+        cout << "Daftar hero tidak bisa diubah saat draft berlangsung. Reset draft terlebih dahulu." << endl;
+        return;
+    }
     cout << "\nPilih role:" << endl;
     int i = 1;
     adrRole pRole = listRole.first;
@@ -66,7 +71,12 @@ void menuTambahHero(ListRole &listRole) {
     cout << pesan << endl;
 }
 
-void menuHapusHero(ListRole &listRole) {
+void menuHapusHero(ListRole &listRole, Draft &draft) {
+    // untuk mencegah hero yg sudah dipick/ban dihapus saat draft sudah dimulai
+    if (draft.started) {
+        cout << "Daftar hero tidak bisa diubah saat draft berlangsung. Reset draft terlebih dahulu." << endl;
+        return;
+    }
     int id = bacaAngka("ID hero yang akan dihapus: ");
     string msg;
     removeHero(listRole, id, msg);
@@ -230,10 +240,10 @@ int main()
             menuSearchHero(listRole);
             break;
         case 3:
-            menuTambahHero(listRole);
+            menuTambahHero(listRole, draft);
             break;
         case 4:
-            menuHapusHero(listRole);
+            menuHapusHero(listRole, draft);
             break;
         case 5:
             menuDraft(draft, listRole);
