@@ -196,6 +196,8 @@ void initData(ListRole &listRole) {
 
 int main()
 {
+    srand(time(0));
+
     ListRole listRole;
     createListRole(listRole);
     initData(listRole);
